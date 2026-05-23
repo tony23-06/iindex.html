@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Alchemist — Reading Exercises (pp. 11–21)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sand: #F5F0E8;
+  --sand-dark: #E8E0D0;
+  --ink: #1A1410;
+  --ink-muted: #5A4F44;
+  --ink-faint: #9A8F84;
+  --gold: #B8860B;
+  --gold-light: #F5E6B0;
+  --gold-bright: #D4A017;
+  --teal: #2A6B5E;
+  --teal-light: #E0F0EC;
+  --red: #8B2020;
+  --red-light: #F5E0E0;
+  --blue: #1A3D6B;
+  --blue-light: #E0EBF5;
+  --border: rgba(26,20,16,0.12);
+  --border-strong: rgba(26,20,16,0.25);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--sand);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* decorative background pattern */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 15% 20%, rgba(184,134,11,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 80%, rgba(42,107,94,0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+
+/* header */
+.masthead {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.masthead-eyebrow {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.masthead h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(26px, 5vw, 40px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.masthead-sub {
+  font-size: 14px;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.ornament {
+  margin: 1.25rem auto 0;
+  color: var(--gold);
+  font-size: 18px;
+  letter-spacing: 0.4em;
+  opacity: 0.7;
+}
+
+/* tabs */
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--sand-dark);
+}
+
+.tab {
+  flex: 1;
+  padding: 11px 16px;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 14px;
+  color: var(--ink-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-right: 1px solid var(--border);
+  transition: all 0.18s;
+  font-weight: 300;
+}
+.tab:last-child { border-right: none; }
+.tab:hover:not(.active) { background: rgba(26,20,16,0.04); color: var(--ink); }
+.tab.active {
+  background: var(--ink);
+  color: var(--sand);
+  font-weight: 400;
+}
+
+/* sections */
+.section { display: none; }
+.section.active { display: block; }
+
+.section-intro {
+  font-size: 14px;
+  color: var(--ink-muted);
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  padding: 12px 18px;
+  border-left: 3px solid var(--gold);
+  background: rgba(184,134,11,0.05);
+  border-radius: 0 4px 4px 0;
+}
+
+/* question cards */
+.q-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 1px 3px rgba(26,20,16,0.04);
+  transition: box-shadow 0.18s;
+}
+.q-card:hover { box-shadow: 0 2px 8px rgba(26,20,16,0.08); }
+
+.q-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.q-text {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+/* word bank */
+.wb-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 2rem;
+  padding: 1rem 1.25rem;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.word {
+  padding: 5px 14px;
+  font-size: 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--sand);
+  font-family: 'Source Serif 4', Georgia, serif;
+  transition: all 0.15s;
+  user-select: none;
+}
+.word:hover { background: var(--gold-light); border-color: var(--gold); }
+.word.selected { background: var(--ink); color: var(--sand); border-color: var(--ink); }
+.word.used { opacity: 0.3; cursor: default; pointer-events: none; }
+
+/* gap inputs */
+.gap-input {
+  display: inline-block;
+  border: none;
+  border-bottom: 1.5px solid var(--ink-muted);
+  min-width: 120px;
+  padding: 2px 8px;
+  font-size: 14px;
+  font-family: 'Source Serif 4', Georgia, serif;
+  color: var(--ink);
+  background: transparent;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s;
+  font-style: italic;
+}
+.gap-input:hover { background: var(--gold-light); }
+.gap-input.correct { background: var(--teal-light); border-bottom-color: var(--teal); color: var(--teal); font-style: normal; }
+.gap-input.wrong { background: var(--red-light); border-bottom-color: var(--red); color: var(--red); font-style: normal; }
+.gap-input.filled { border-bottom-color: var(--gold); color: var(--gold); }
+
+/* check button */
+.check-btn {
+  margin-top: 0.5rem;
+  padding: 10px 28px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: var(--sand);
+  background: var(--ink);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.check-btn:hover { background: var(--gold); }
+
+/* multiple choice */
+.mc-options { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+
+.mc-btn {
+  padding: 10px 16px;
+  font-size: 14px;
+  font-family: 'Source Serif 4', Georgia, serif;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--sand);
+  line-height: 1.5;
+  transition: all 0.15s;
+}
+.mc-btn:hover:not(:disabled) { background: var(--gold-light); border-color: var(--gold); }
+.mc-btn.correct { background: var(--teal-light); border-color: var(--teal); color: var(--teal); }
+.mc-btn.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); }
+.mc-btn:disabled { cursor: default; }
+
+/* true/false */
+.tf-options { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+.tf-btn {
+  padding: 8px 22px;
+  font-size: 14px;
+  font-family: 'Source Serif 4', Georgia, serif;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--sand);
+  font-weight: 400;
+  transition: all 0.15s;
+}
+.tf-btn:hover:not(:disabled) { background: var(--gold-light); border-color: var(--gold); }
+.tf-btn.correct { background: var(--teal-light); border-color: var(--teal); color: var(--teal); }
+.tf-btn.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); }
+.tf-btn.ng-correct { background: var(--blue-light); border-color: var(--blue); color: var(--blue); }
+.tf-btn:disabled { cursor: default; }
+
+/* feedback */
+.feedback {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  font-style: italic;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+.feedback:empty { display: none; }
+.feedback.correct { color: var(--teal); background: var(--teal-light); }
+.feedback.wrong { color: var(--red); background: var(--red-light); }
+.feedback.ng { color: var(--blue); background: var(--blue-light); }
+
+/* score summary */
+.score-summary {
+  display: none;
+  background: white;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.score-summary.visible { display: block; }
+.score-big { font-family: 'Playfair Display', Georgia, serif; font-size: 36px; color: var(--gold); }
+.score-label { font-size: 13px; color: var(--ink-muted); margin-top: 4px; }
+
+/* footer */
+footer {
+  text-align: center;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .page { padding: 2rem 1rem 4rem; }
+  .tabs { flex-direction: column; }
+  .tab { border-right: none; border-bottom: 1px solid var(--border); }
+  .tab:last-child { border-bottom: none; }
+  .tf-options { flex-direction: column; }
+  .tf-btn { text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <div class="masthead-eyebrow">Reading Comprehension Exercises</div>
+    <h1>The Alchemist</h1>
+    <div class="masthead-sub">Paulo Coelho &nbsp;·&nbsp; Pages 11–21</div>
+    <div class="ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('gap', this)">I. Gap Filling</button>
+    <button class="tab" onclick="showTab('mc', this)">II. Multiple Choice</button>
+    <button class="tab" onclick="showTab('tf', this)">III. True / False / Not Given</button>
+  </div>
+
+  <!-- GAP FILLING -->
+  <div id="gap" class="section active">
+    <p class="section-intro">Select a word from the word bank below, then click on a gap to place it. Each word is used only once. When finished, press "Check my answers".</p>
+
+    <div class="word-bank">
+      <div class="wb-label" style="width:100%">Word bank</div>
+      <div class="word" onclick="selectWord(this)">Personal Legend</div>
+      <div class="word" onclick="selectWord(this)">fate</div>
+      <div class="word" onclick="selectWord(this)">Melchizedek</div>
+      <div class="word" onclick="selectWord(this)">Urim and Thummim</div>
+      <div class="word" onclick="selectWord(this)">one-tenth</div>
+      <div class="word" onclick="selectWord(this)">oil</div>
+      <div class="word" onclick="selectWord(this)">Egypt</div>
+      <div class="word" onclick="selectWord(this)">levanter</div>
+      <div class="word" onclick="selectWord(this)">happiness</div>
+      <div class="word" onclick="selectWord(this)">shepherd</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 1</div>
+      <div class="q-text">The old man tells the boy that the world's greatest lie is that at a certain point in life, people lose control and their lives become controlled by <span class="gap-input" id="g1" onclick="fillGap('g1')">click to fill</span>.</div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 2</div>
+      <div class="q-text">According to the old man, a <span class="gap-input" id="g2" onclick="fillGap('g2')">click to fill</span> is what you have always wanted to accomplish — something everyone knows when they are young.</div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 3</div>
+      <div class="q-text">The king of Salem who meets the boy in the plaza reveals that his name is <span class="gap-input" id="g3" onclick="fillGap('g3')">click to fill</span>.</div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 4</div>
+      <div class="q-text">In exchange for telling the boy how to find the hidden treasure, the old man asks for <span class="gap-input" id="g4" onclick="fillGap('g4')">click to fill</span> of his flock.</div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 5</div>
+      <div class="q-text">The old man gives the boy two stones called <span class="gap-input" id="g5" onclick="fillGap('g5')">click to fill</span>, which help him read omens when he cannot make his own decisions.</div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 6</div>
+      <div class="q-text">The treasure that the boy seeks is located near the Pyramids, in <span class="gap-input" id="g6" onclick="fillGap('g6')">click to fill</span>.</div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 7</div>
+      <div class="q-text">In the wise man's story, the secret of <span class="gap-input" id="g7" onclick="fillGap('g7')">click to fill</span> is to see all the marvels of the world and never forget the drops of oil on the spoon.</div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 8</div>
+      <div class="q-text">The wind that blows through Tarifa, which once brought the Moors from the east, is called the <span class="gap-input" id="g8" onclick="fillGap('g8')">click to fill</span>.</div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 9</div>
+      <div class="q-text">The boy chose to become a <span class="gap-input" id="g9" onclick="fillGap('g9')">click to fill</span> rather than a priest because he wanted to travel.</div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 10</div>
+      <div class="q-text">When the young lad in the wise man's story focused only on not spilling the <span class="gap-input" id="g10" onclick="fillGap('g10')">click to fill</span>, he observed nothing of the palace around him.</div>
+    </div>
+
+    <div id="gap-score" class="score-summary">
+      <div class="score-big" id="gap-score-val"></div>
+      <div class="score-label">correct answers out of 10</div>
+    </div>
+
+    <button class="check-btn" onclick="checkGaps()">Check my answers</button>
+  </div>
+
+  <!-- MULTIPLE CHOICE -->
+  <div id="mc" class="section">
+    <p class="section-intro">Read each question carefully and choose the best answer based on what you have read. Click your chosen option to see whether you are correct.</p>
+    <div id="mc-container"></div>
+  </div>
+
+  <!-- TRUE / FALSE / NOT GIVEN -->
+  <div id="tf" class="section">
+    <p class="section-intro">Decide whether each statement is <strong>True</strong>, <strong>False</strong>, or <strong>Not Given</strong>. "Not Given" means the text provides no information about it — even if it seems likely. Click your answer to check.</p>
+    <div id="tf-container"></div>
+  </div>
+
+  <footer>
+    The Alchemist by Paulo Coelho &nbsp;·&nbsp; Exercises prepared for classroom use
+  </footer>
+</div>
+
+<script>
+const gapAnswers = {
+  g1:'fate', g2:'Personal Legend', g3:'Melchizedek', g4:'one-tenth',
+  g5:'Urim and Thummim', g6:'Egypt', g7:'happiness', g8:'levanter',
+  g9:'shepherd', g10:'oil'
+};
+let selectedWord = null;
+let gapValues = {};
+
+function selectWord(el) {
+  if (selectedWord) selectedWord.classList.remove('selected');
+  selectedWord = el;
+  el.classList.add('selected');
+}
+
+function fillGap(id) {
+  if (!selectedWord) return;
+  const prev = gapValues[id];
+  if (prev) {
+    const old = document.querySelector(`.word[data-val="${prev}"]`);
+    if (old) { old.classList.remove('used'); old.dataset.val = ''; }
+  }
+  const val = selectedWord.textContent;
+  gapValues[id] = val;
+  selectedWord.dataset.val = val;
+  selectedWord.classList.add('used');
+  selectedWord.classList.remove('selected');
+  const el = document.getElementById(id);
+  el.textContent = val;
+  el.classList.remove('correct','wrong');
+  el.classList.add('filled');
+  selectedWord = null;
+}
+
+function checkGaps() {
+  let correct = 0;
+  for (const [id, ans] of Object.entries(gapAnswers)) {
+    const el = document.getElementById(id);
+    const val = gapValues[id] || '';
+    el.classList.remove('correct','wrong','filled');
+    if (val === ans) { el.classList.add('correct'); correct++; }
+    else { el.classList.add('wrong'); }
+  }
+  const sc = document.getElementById('gap-score');
+  document.getElementById('gap-score-val').textContent = correct + ' / 10';
+  sc.classList.add('visible');
+}
+
+const mcQ = [
+  { q: "Why did the boy offer his bottle of wine to the old man?",
+    opts: ["He genuinely wanted to share it with him.", "He hoped the old man would leave him alone.", "He was testing whether the man would accept charity.", "The old man had paid him for it."],
+    ans: 1, exp: "The boy offered the bottle hoping the old man would leave him alone after persisting in striking up a conversation." },
+  { q: "What were the boy's two reasons for holding out the book to the old man?",
+    opts: ["He wanted to impress him and get advice.", "He couldn't pronounce the title, and hoped the man's illiteracy would shame him away.", "He wanted to sell it and thought the man was rich.", "He respected the elderly and wanted to share knowledge."],
+    ans: 1, exp: "He held it out because he couldn't pronounce the title himself, and hoped the old man couldn't read and would feel ashamed and leave." },
+  { q: "According to the old man, what does the force that 'appears negative' actually do?",
+    opts: ["It prevents people from ever reaching their goals.", "It shows you how to realise your Personal Legend and prepares your spirit.", "It is sent by fate to punish those who dream too boldly.", "It tests whether you truly love your sheep."],
+    ans: 1, exp: "The old man says it appears negative but actually shows you how to realise your Personal Legend, preparing your spirit and will." },
+  { q: "What did Melchizedek transform himself into in order to help the emerald miner?",
+    opts: ["A butterfly.", "A guiding dream.", "A stone.", "A fellow miner."],
+    ans: 2, exp: "He transformed himself into a stone that rolled to the miner's foot. When the frustrated miner threw it aside, it broke open another stone revealing the most beautiful emerald in the world." },
+  { q: "What is the 'principle of favorability' that the old man describes?",
+    opts: ["God rewards those who pray the hardest.", "When you begin something new, a force ensures early success to whet your appetite.", "Luck comes only to those who already have wealth.", "Shepherds always win at cards."],
+    ans: 1, exp: "The old man calls it beginner's luck — a force that wants you to realise your Personal Legend gives you a taste of success at the very start." },
+  { q: "Why did the boy feel he was 'between his flock and his treasure' while on the castle wall?",
+    opts: ["He had literally left half his sheep on one side and half on the other.", "He had to choose between the comfortable life he knew and the adventure he desired.", "He was being watched by both the old man and the Gypsy woman.", "He couldn't decide whether to sell or keep the lame sheep."],
+    ans: 1, exp: "He was torn between the familiar life he was accustomed to (his flock) and the unknown goal he desired (the treasure at the Pyramids)." },
+  { q: "What does the black stone among Urim and Thummim signify?",
+    opts: ["No.", "Yes.", "Not given.", "Danger."],
+    ans: 1, exp: "The old man explains: the black stone signifies 'yes' and the white stone signifies 'no'." },
+  { q: "After giving away the sheep, what did Melchizedek watch from the fort at Tarifa?",
+    opts: ["The boy walking south into Spain.", "A small ship making its way out of the port.", "A flock of birds flying toward Africa.", "The Gypsy woman crossing the plaza."],
+    ans: 1, exp: "Melchizedek sat on the wall of the fort and watched a small ship that was plowing its way out of the port." },
+  { q: "Why did the old man say the baker would never travel to Africa in his youth?",
+    opts: ["He was too poor to buy a ticket.", "He decided to buy a bakery and save money first, delaying his dream until old age.", "His parents had forbidden it.", "He was afraid of the levanter wind."],
+    ans: 1, exp: "The old man said the baker decided first to buy a bakery and put money aside — never realising people can pursue their dreams at any time in their lives." },
+  { q: "How did the boy's friend react when he bought the remaining sheep from the boy?",
+    opts: ["He argued about the price of the lame one.", "He said he had always dreamed of being a shepherd and called it a good omen.", "He was surprised and confused by the offer.", "He immediately tried to sell the sheep on."],
+    ans: 1, exp: "The friend said he had always dreamed of being a shepherd, and that buying all the sheep immediately was a good omen." }
+];
+
+const tfQ = [
+  { q: "The old man could not read and felt ashamed when the boy held out the book to him.",
+    ans: "False", exp: "False. The old man knew how to read and had already read the book. He called it important but irritating." },
+  { q: "The boy's father had taught him to respect the elderly.",
+    ans: "True", exp: "True. The text states his father had taught him to be respectful of the elderly, which is why he didn't move to another bench." },
+  { q: "Melchizedek charged the boy one-tenth of his treasure as payment for interpreting his dream.",
+    ans: "False", exp: "False. He asked for one-tenth of the flock (sheep), not the treasure. The Gypsy woman had asked for one-tenth of the treasure." },
+  { q: "The wise man in the story told the boy the secret of happiness immediately upon his arrival.",
+    ans: "False", exp: "False. The wise man said he didn't have time just then and asked the boy to explore the palace for two hours first." },
+  { q: "The boy had previously visited Africa before deciding to go there.",
+    ans: "Not Given", exp: "Not Given. The text says he knew Egypt was in Africa and that the idea frightened him, but his prior travel experience is never mentioned." },
+  { q: "The lame sheep produced more wool than any other in the boy's flock.",
+    ans: "True", exp: "True. The boy explained it wasn't important that it was lame — it was the most intelligent of the flock and produced the most wool." },
+  { q: "Melchizedek had previously helped Abraham in the same way he helped the boy.",
+    ans: "True", exp: "True. The text says he would never see the boy again, just as he had never seen Abraham again after charging him his one-tenth fee — that was his work." },
+  { q: "The boy decided to return to being a shepherd after standing at the ticket window.",
+    ans: "True", exp: "True. While standing at the ticket window, the boy remembered his flock and decided he should go back to being a shepherd." },
+  { q: "The old man told the boy that the Soul of the World is nourished only by happiness.",
+    ans: "False", exp: "False. He said the Soul of the World is nourished by people's happiness, AND also by unhappiness, envy, and jealousy." },
+  { q: "The boy was born in Tarifa.",
+    ans: "False", exp: "False. The boy says he comes from 'a city near an ancient castle — that's where I was born'. Tarifa is where he currently is." },
+  { q: "The ticket seller's assistant believed the boy had enough money to travel to Africa.",
+    ans: "False", exp: "False. The ticket seller said to his assistant, 'He doesn't have enough money to travel', dismissing the boy as another dreamer." },
+  { q: "The merchant's daughter in the boy's town was already engaged to a baker.",
+    ans: "Not Given", exp: "Not Given. The text mentions the boy thinks about the merchant's daughter and that there was surely a baker in her town, but says nothing about her being engaged." }
+];
+
+function buildMC() {
+  const c = document.getElementById('mc-container');
+  mcQ.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.innerHTML = `<div class="q-num">Question ${i+1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="mc-options">${q.opts.map((o,j) =>
+        `<button class="mc-btn" onclick="answerMC(this,${i},${j})">${String.fromCharCode(65+j)}.&nbsp; ${o}</button>`
+      ).join('')}</div>
+      <div class="feedback" id="mf${i}"></div>`;
+    c.appendChild(div);
+  });
+}
+
+function answerMC(btn, qi, oi) {
+  const card = btn.closest('.q-card');
+  const btns = card.querySelectorAll('.mc-btn');
+  btns.forEach(b => b.disabled = true);
+  const q = mcQ[qi];
+  const fb = document.getElementById(`mf${qi}`);
+  if (oi === q.ans) {
+    btn.classList.add('correct');
+    fb.className = 'feedback correct';
+    fb.textContent = '✓ Correct. ' + q.exp;
+  } else {
+    btn.classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+    fb.className = 'feedback wrong';
+    fb.textContent = '✗ Incorrect. ' + q.exp;
+  }
+}
+
+function buildTF() {
+  const c = document.getElementById('tf-container');
+  tfQ.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.innerHTML = `<div class="q-num">Question ${i+1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="tf-options">
+        <button class="tf-btn" onclick="answerTF(this,${i},'True')">True</button>
+        <button class="tf-btn" onclick="answerTF(this,${i},'False')">False</button>
+        <button class="tf-btn" onclick="answerTF(this,${i},'Not Given')">Not Given</button>
+      </div>
+      <div class="feedback" id="tf${i}"></div>`;
+    c.appendChild(div);
+  });
+}
+
+function answerTF(btn, qi, choice) {
+  const card = btn.closest('.q-card');
+  const btns = card.querySelectorAll('.tf-btn');
+  btns.forEach(b => b.disabled = true);
+  const q = tfQ[qi];
+  const fb = document.getElementById(`tf${qi}`);
+  if (choice === q.ans) {
+    if (q.ans === 'Not Given') btn.classList.add('ng-correct');
+    else btn.classList.add('correct');
+    fb.className = 'feedback correct';
+    fb.textContent = '✓ ' + q.exp;
+  } else {
+    btn.classList.add('wrong');
+    const corrBtn = [...btns].find(b => b.textContent === q.ans);
+    if (corrBtn) {
+      if (q.ans === 'Not Given') corrBtn.classList.add('ng-correct');
+      else corrBtn.classList.add('correct');
+    }
+    fb.className = 'feedback wrong';
+    fb.textContent = '✗ ' + q.exp;
+  }
+}
+
+function showTab(id, tabEl) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tabEl.classList.add('active');
+}
+
+buildMC();
+buildTF();
+</script>
+</body>
+</html>
